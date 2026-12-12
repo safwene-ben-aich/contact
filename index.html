@@ -87,9 +87,7 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/safwene-ben-aich/",
   legal: {
     editeur: "Safwene Ben Aich, entrepreneur individuel",
-    adresse: "ADRESSE POSTALE",
-    email: "EMAIL DE CONTACT",
-    siret: "NUMÉRO SIRET",
+    email: "safwene.benaich@gmail.com",
     hebergeur: "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
     hebergeurTel: "+1 877 448 4820 · support.github.com"
   }
@@ -212,7 +210,7 @@ function legal(){
   stage.innerHTML = `<div class="card legal">
     <h2>Mentions légales</h2>
     <dl>
-      <dt>Éditeur et directeur de la publication</dt><dd>${esc(L.editeur)}<br>${esc(L.adresse)}<br>${esc(L.email)}<br>SIRET : ${esc(L.siret)}</dd>
+      <dt>Éditeur et directeur de la publication</dt><dd>${esc(L.editeur)}<br>${esc(L.email)}</dd>
       <dt>Hébergeur</dt><dd>${esc(L.hebergeur)}<br>${esc(L.hebergeurTel)}</dd>
       <dt>Données personnelles</dt><dd>Ce site ne dépose aucun cookie et n’enregistre aucune donnée. Les réponses au questionnaire ne sont transmises qu’au moment où tu réserves un créneau, via Calendly, qui traite la prise de rendez-vous. Pour toute demande concernant tes données : ${esc(L.email)}.</dd>
     </dl>
