@@ -165,7 +165,7 @@ function client(){
     <p class="legend">Arrivée</p>
     <h2>Parlons de votre besoin.</h2>
     <p>Contexte, stack, délais : 30 minutes pour voir si je peux intervenir moi-même ou vous mettre en relation avec le bon profil de mon réseau.</p>
-    <a class="cta" href="${esc(CONFIG.calendlyClient)}" target="_blank" rel="noopener">Réserver un échange</a>
+    <a class="cta" href="${esc(CONFIG.calendlyClient + (CONFIG.calendlyClient.includes("?") ? "&" : "?") + "a1=" + encodeURIComponent("Parcours : client, recherche d'un DevOps"))}" target="_blank" rel="noopener">Réserver un échange</a>
     <div class="nav"><button class="back" type="button" data-back="">← Retour</button></div></div>`;
 }
 
@@ -192,7 +192,7 @@ function stop(key){
 function done(){
   drawRoute(Q.length + 1, Q.length);
   const lines = Q.map(q => [q.k, ans[q.id]]);
-  const summary = lines.map(l => l[0] + " : " + l[1]).join(" | ");
+  const summary = "Parcours : freelance, recherche de mission | " + lines.map(l => l[0] + " : " + l[1]).join(" | ");
   const url = CONFIG.calendlyFreelance + (CONFIG.calendlyFreelance.includes("?") ? "&" : "?") + "a1=" + encodeURIComponent(summary);
   stage.innerHTML = `<div class="card">
     <p class="legend">Arrivée</p>
