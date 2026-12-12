@@ -22,12 +22,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 header{background:var(--sea);padding:18px max(16px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:19px}
+.brand{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px}
 .brand span{color:var(--soft);font-weight:400}
 #restart{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;min-height:44px;visibility:hidden}
 </style>
 <header>
-  <div class="brand">Saf <span>· DevOps & accompagnement freelance IT</span></div>
+  <div class="brand"><div>Saf <span>· DevOps & accompagnement freelance IT</span></div></div>
   <button id="restart" type="button">Recommencer</button>
 </header>
 
@@ -51,6 +51,10 @@ main{flex:1;position:relative;padding:40px 16px 64px;background:repeating-radial
 .opt{text-align:left;background:var(--land);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;min-height:60px;font-size:17px;font-weight:600;transition:border-color .15s,transform .15s}
 .opt:hover{border-color:var(--route);transform:translateY(-2px)}
 .opt small{display:block;font-weight:400;color:var(--soft);font-size:15px;margin-top:4px}
+.me{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.me img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--route)}
+.me p{margin:0;font-size:15px;color:var(--soft)}
+.me b{display:block;color:var(--ink);font-size:17px}
 .big .opt{min-height:150px;font-size:22px;font-weight:800;padding:24px}
 .big .opt small{font-size:16px}
 .big .opt::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--route);margin-bottom:18px}
@@ -146,7 +150,7 @@ function home(){
   restart.style.visibility = "hidden";
   drawRoute(0);
   stage.innerHTML = `<div class="card">
-    <p class="legend">Point de départ</p>
+    <div class="me"><img src="saf.jpg" alt="Photo de Safwene Ben Aich"><p><b>Safwene Ben Aich</b>DevOps & Cloud freelance depuis 2022</p></div>
     <h1>Tu cherches un DevOps, ou une mission ?</h1>
     <p>Deux minutes, quelques questions, et tu sais tout de suite si on peut avancer ensemble.</p>
     <div class="opts big">
