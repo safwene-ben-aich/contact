@@ -99,13 +99,17 @@ const CONFIG = {
 
 /* Questions du parcours "je cherche une mission".
    stop = la réponse sort du parcours vers un écran de fin dédié. */
+const FREE = "Freelance", CDI = "En CDI", OFF = "Sans poste (fin de contrat, chômage)";
+const DUREE = [["Moins d’1 mois"],["1 à 3 mois"],["3 à 6 mois","","longue"],["Plus de 6 mois","","longue"]];
 const Q = [
-  {id:"statut", k:"Situation", t:"Où en es-tu aujourd’hui ?", o:[
-    ["Freelance, à la recherche d’une mission"],
-    ["Freelance en mission, je prépare la suite"],
-    ["En CDI, je veux passer freelance"]]},
-  {id:"duree", k:"Recherche depuis", t:"Depuis combien de temps tu cherches une mission ?", o:[
-    ["Je n’ai pas encore commencé"],["Moins d’1 mois"],["1 à 3 mois"],["3 à 6 mois"],["Plus de 6 mois"]]},
+  {id:"statut", k:"Situation", t:"Ta situation aujourd’hui ?", o:[
+    [FREE],[CDI],[OFF]]},
+  {id:"mission", k:"En mission", t:"Tu es en mission en ce moment ?", when:a=>a.statut===FREE, o:[
+    ["Non, je cherche une mission"],["Oui, je prépare la suite"]]},
+  {id:"duree", k:"Recherche depuis", t:"Depuis combien de temps tu cherches une mission ?",
+    when:a=>(a.statut===FREE && a.mission==="Non, je cherche une mission") || a.statut===OFF, o:DUREE},
+  {id:"projet", k:"Projet freelance", t:"Où en est ton projet freelance ?", when:a=>a.statut===CDI, o:[
+    ["J’y réfléchis","","reflexion"],["Je veux me lancer dans les 3 mois","","plustard"],["C’est décidé, je pars bientôt","Démission posée ou date de départ fixée"]]},
   {id:"metier", k:"Métier", t:"Ton métier ?", o:[
     ["DevOps / Cloud / SRE"],["Développeur"],["Data / IA"],["Autre métier IT"]]},
   {id:"xp", k:"Expérience", t:"Combien d’années d’expérience ?", o:[
@@ -123,8 +127,13 @@ const Q = [
   {id:"budget", k:"Investissement", t:"Mon accompagnement est un investissement, l’équivalent de quelques jours de TJM. Si on trouve la bonne approche ensemble, tu es prêt à investir ?", o:[
     ["Oui, dès maintenant"],["Oui, d’ici 1 à 2 mois"],["Non, pas pour l’instant","","budget"]]}
 ];
+/* Questions visibles selon les réponses déjà données */
+const shown = () => Q.filter(q => !q.when || q.when(ans));
 
 const STOPS = {
+  longue:{h:"Merci pour ta franchise.", p:"Mon accompagnement est pensé pour ceux qui démarrent leur recherche et veulent l’accélérer. Après plusieurs mois, le plus utile est souvent de reprendre les bases : positionnement, CV, profil LinkedIn. Je partage tout ça gratuitement sur LinkedIn, commence par là."},
+  plustard:{h:"Reviens me voir quand ta date de départ est fixée.", p:"Mon accompagnement démarre au moment où tu peux prendre une mission, pour ne pas perdre de temps ni d’argent. D’ici là, prépare le terrain : je partage sur LinkedIn ce qu’il faut faire avant de quitter un CDI (statut, TJM, premiers contacts). Quand ta démission est posée, refais ce parcours."},
+  reflexion:{h:"C’est une bonne étape pour réfléchir.", p:"Mon accompagnement est fait pour ceux qui ont pris leur décision et veulent décrocher leur première mission vite. En attendant, je partage sur LinkedIn ce qu’il faut savoir avant de quitter un CDI : statut, TJM, comment trouver ses premières missions. Quand ce sera décidé, refais ce parcours."},
   seul:{h:"Alors fonce, tu as déjà l’essentiel.", p:"Si tu sens surtout qu’il te manque quelques conseils, mes posts LinkedIn sont faits pour ça : prospection, vitrine, entretiens, négociation du TJM. Et si dans quelques semaines ça ne décolle pas, refais ce parcours."},
   budget:{h:"Pas de souci, ce n’est peut-être pas le bon moment.", p:"En attendant, suis-moi sur LinkedIn : je partage gratuitement les méthodes que j’utilise avec les freelances que j’accompagne. Quand tu seras prêt, refais ce parcours."}
 };
@@ -132,7 +141,7 @@ const STOPS = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stage = $("#stage"), route = $("#route"), restart = $("#restart");
-let path = null, step = 0, ans = {};
+let path = null, step = 0, ans = {}, hist = [];
 
 function drawRoute(n, cur){
   if(!n){ route.innerHTML = ""; return; }
@@ -146,7 +155,7 @@ function drawRoute(n, cur){
 }
 
 function home(){
-  path = null; step = 0; ans = {};
+  path = null; step = 0; ans = {}; hist = [];
   restart.style.visibility = "hidden";
   drawRoute(0);
   stage.innerHTML = `<div class="card">
@@ -172,11 +181,12 @@ function client(){
 }
 
 function ask(){
-  const q = Q[step];
+  const q = Q[step], vis = shown(), pos = vis.indexOf(q);
+  const total = ans.statut ? vis.length : 7; /* avant la 1re réponse, on ne connaît pas encore la branche */
   restart.style.visibility = "visible";
-  drawRoute(Q.length + 1, step);
+  drawRoute(total + 1, pos);
   stage.innerHTML = `<div class="card">
-    <p class="legend">Étape ${step+1} sur ${Q.length}</p>
+    <p class="legend">Étape ${pos+1} sur ${total}</p>
     <h2>${esc(q.t)}</h2>
     <div class="opts" style="margin-top:22px">${q.o.map((o,i)=>`<button class="opt" type="button" data-a="${i}">${esc(o[0])}${o[1]?`<small>${esc(o[1])}</small>`:""}</button>`).join("")}</div>
     <div class="nav"><button class="back" type="button" data-back="">← Retour</button></div></div>`;
@@ -192,8 +202,9 @@ function stop(key){
 }
 
 function done(){
-  drawRoute(Q.length + 1, Q.length);
-  const lines = Q.map(q => [q.k, ans[q.id]]);
+  const vis = shown();
+  drawRoute(vis.length + 1, vis.length);
+  const lines = vis.map(q => [q.k, ans[q.id]]);
   const summary = "Parcours : freelance, recherche de mission | " + lines.map(l => l[0] + " : " + l[1]).join(" | ");
   const url = CONFIG.calendlyFreelance + (CONFIG.calendlyFreelance.includes("?") ? "&" : "?") + "a1=" + encodeURIComponent(summary);
   stage.innerHTML = `<div class="card">
@@ -226,17 +237,19 @@ stage.addEventListener("click", e => {
   const b = e.target.closest("button");
   if(!b) return;
   if(b.dataset.go === "client") return client();
-  if(b.dataset.go === "free"){ path = "free"; step = 0; return ask(); }
+  if(b.dataset.go === "free"){ path = "free"; step = 0; hist = []; return ask(); }
   if(b.dataset.back !== undefined){
     if(b.dataset.back === "same") return ask();
-    if(path === "client" || path === "legal" || step === 0) return home();
-    step--; return ask();
+    if(path === "client" || path === "legal" || !hist.length) return home();
+    step = hist.pop(); return ask();
   }
   if(b.dataset.a !== undefined){
     const q = Q[step], o = q.o[+b.dataset.a];
     ans[q.id] = o[0];
     if(o[2]) return stop(o[2]);
-    if(step < Q.length - 1){ step++; return ask(); }
+    let n = step + 1;
+    while(n < Q.length && Q[n].when && !Q[n].when(ans)) n++;
+    if(n < Q.length){ hist.push(step); step = n; return ask(); }
     return done();
   }
 });
