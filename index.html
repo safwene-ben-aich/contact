@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saf · Freelance IT</title>
+<meta name="claude:search" content="Page de qualification pour prospects : un parcours en questions-réponses qui oriente soit vers une prise de rendez-vous (recherche d'un DevOps), soit vers un mini-diagnostic pour freelances IT en recherche de mission. Style carte topographique, une question à la fois, avec un itinéraire qui avance à chaque réponse. Funnel de setting, quiz de qualification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--land:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123a4a);--ink:light-dark(#13242e,#e9f1ee);--soft:light-dark(#4d5d66,#a9bcc2);--topo:light-dark(#a8551b22,#d9874a22);--brown:light-dark(#a8551b,#e0955e);--route:#d6127e;--card:light-dark(#ffffff,#132a35);--line:light-dark(#13242e26,#e9f1ee2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);padding:18px max(16px,calc((100% - 1000px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:19px}
+.brand span{color:var(--soft);font-weight:400}
+#restart{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;min-height:44px;visibility:hidden}
+</style>
+<header>
+  <div class="brand">Saf <span>· DevOps & accompagnement freelance IT</span></div>
+  <button id="restart" type="button">Recommencer</button>
+</header>
+
+<style>
+main{flex:1;position:relative;padding:40px 16px 64px;background:repeating-radial-gradient(circle at 85% 20%,transparent 0 38px,var(--topo) 38px 40px),repeating-radial-gradient(circle at 5% 95%,transparent 0 30px,var(--topo) 30px 32px)}
+.wrap{max-width:1000px;margin:0 auto}
+.route{display:flex;align-items:center;margin:0 0 32px;min-height:28px}
+.route i{flex:1;height:0;border-top:3px dashed var(--line)}
+.route i.on{border-top-color:var(--route)}
+.route b{width:16px;height:16px;border-radius:50%;border:3px solid var(--line);background:var(--land);flex:none}
+.route b.on{border-color:var(--route);background:var(--route)}
+.route b.now{border-color:var(--route);box-shadow:0 0 0 6px #d6127e33}
+.route b.end{width:24px;height:24px;border-radius:4px;transform:rotate(45deg)}
+.legend{font-size:14px;color:var(--brown);font-weight:600;margin:0 0 10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,48px);box-shadow:0 18px 40px -24px #13242e55;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card h1{font-size:clamp(32px,6vw,52px);margin-bottom:12px}
+.card h2{font-size:clamp(26px,4.4vw,38px);margin-bottom:10px}
+.card p{color:var(--soft);max-width:62ch;margin:0 0 24px}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.opt{text-align:left;background:var(--land);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;min-height:60px;font-size:17px;font-weight:600;transition:border-color .15s,transform .15s}
+.opt:hover{border-color:var(--route);transform:translateY(-2px)}
+.opt small{display:block;font-weight:400;color:var(--soft);font-size:15px;margin-top:4px}
+.big .opt{min-height:150px;font-size:22px;font-weight:800;padding:24px}
+.big .opt small{font-size:16px}
+.big .opt::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--route);margin-bottom:18px}
+.nav{margin-top:22px}
+.back{background:none;border:0;color:var(--soft);font-size:15px;padding:10px 0;min-height:44px}
+.cta{display:inline-block;background:var(--route);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:16px 26px;border-radius:999px;min-height:44px}
+.cta.alt{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.recap{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:8px}
+.recap li{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.recap li span{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<main>
+  <div class="wrap">
+    <div class="route" id="route" aria-hidden="true"></div>
+    <div id="stage"></div>
+  </div>
+</main>
+
+<style>
+footer{padding:18px 16px;text-align:center;font-size:14px;color:var(--soft);background:var(--sea)}
+</style>
+<footer>Safwene Ben Aich · Freelance DevOps & Cloud · Paris</footer>
+
+<script>
+{
+/* ====== À PERSONNALISER ====== */
+const CONFIG = {
+  calendlyClient: "https://calendly.com/TON-LIEN/echange-besoin-devops",
+  calendlyFreelance: "https://calendly.com/TON-LIEN/appel-diagnostic",
+  linkedin: "https://www.linkedin.com/in/TON-PROFIL/"
+};
+
+/* Questions du parcours "je cherche une mission".
+   stop = la réponse sort du parcours vers un écran de fin dédié. */
+const Q = [
+  {id:"statut", k:"Situation", t:"Où en es-tu aujourd’hui ?", o:[
+    ["Freelance, entre deux missions"],
+    ["Freelance en mission, je prépare la suite"],
+    ["En CDI, je veux passer freelance"],
+    ["Sans emploi, indemnisé par France Travail","","chomage"]]},
+  {id:"duree", k:"Recherche depuis", t:"Depuis combien de temps tu cherches une mission ?", o:[
+    ["Je n’ai pas encore commencé"],["Moins d’1 mois"],["1 à 3 mois"],["3 à 6 mois"],["Plus de 6 mois"]]},
+  {id:"metier", k:"Métier", t:"Ton métier ?", o:[
+    ["DevOps / Cloud / SRE"],["Développeur"],["Data / IA"],["Autre métier IT"]]},
+  {id:"xp", k:"Expérience", t:"Combien d’années d’expérience ?", o:[
+    ["Moins de 2 ans"],["2 à 5 ans"],["5 à 10 ans"],["Plus de 10 ans"]]},
+  {id:"bloc", k:"Blocage principal", t:"Ce qui coince le plus, selon toi ?", o:[
+    ["On ne me contacte pas","Peu de sollicitations, peu d’offres qui me correspondent"],
+    ["J’ai des entretiens, mais ça ne signe pas","Je passe des entretiens sans décrocher la mission"],
+    ["Mon CV et mon LinkedIn ne donnent pas envie","Je ne sais pas comment me mettre en valeur"],
+    ["Je ne sais pas me positionner","Quel marché viser, quel TJM demander"],
+    ["Un peu tout ça"]]},
+  {id:"seul", k:"Besoin", t:"Honnêtement, tu penses y arriver seul ?", o:[
+    ["Oui, il me manque juste quelques conseils","","seul"],
+    ["J’ai déjà essayé seul, ça ne marche pas"],
+    ["Non, je veux être accompagné pour aller plus vite"]]},
+  {id:"budget", k:"Investissement", t:"Un accompagnement sérieux, c’est environ 2 000 € HT : l’équivalent de 3 à 4 jours de TJM. Tu es prêt à investir ?", o:[
+    ["Oui, dès maintenant"],["Oui, d’ici 1 à 2 mois"],["Non, pas pour l’instant","","budget"]]}
+];
+
+const STOPS = {
+  chomage:{h:"Merci pour ta franchise.", p:"Mon accompagnement demande un investissement que je ne veux pas te faire porter dans ta situation actuelle. Je partage chaque semaine sur LinkedIn des conseils concrets pour trouver des missions : CV, prospection, entretiens, TJM. Commence par là."},
+  seul:{h:"Alors fonce, tu as déjà l’essentiel.", p:"Si tu sens surtout qu’il te manque quelques conseils, mes posts LinkedIn sont faits pour ça : prospection, vitrine, entretiens, négociation du TJM. Et si dans quelques semaines ça ne décolle pas, refais ce parcours."},
+  budget:{h:"Pas de souci, ce n’est peut-être pas le bon moment.", p:"En attendant, suis-moi sur LinkedIn : je partage gratuitement les méthodes que j’utilise avec les freelances que j’accompagne. Quand tu seras prêt, refais ce parcours."}
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stage = $("#stage"), route = $("#route"), restart = $("#restart");
+let path = null, step = 0, ans = {};
+
+function drawRoute(n, cur){
+  if(!n){ route.innerHTML = ""; return; }
+  let h = "";
+  for(let i=0;i<n;i++){
+    const cls = i<cur ? "on" : i===cur ? "now" : "";
+    if(i) h += `<i class="${i<=cur?"on":""}"></i>`;
+    h += `<b class="${cls}${i===n-1?" end":""}"></b>`;
+  }
+  route.innerHTML = h;
+}
+
+function home(){
+  path = null; step = 0; ans = {};
+  restart.style.visibility = "hidden";
+  drawRoute(0);
+  stage.innerHTML = `<div class="card">
+    <p class="legend">Point de départ</p>
+    <h1>Tu cherches un DevOps, ou une mission ?</h1>
+    <p>Deux minutes, quelques questions, et tu sais tout de suite si on peut avancer ensemble.</p>
+    <div class="opts big">
+      <button class="opt" type="button" data-go="client">Je cherche un DevOps<small>Pour renforcer mon équipe ou lancer un projet cloud</small></button>
+      <button class="opt" type="button" data-go="free">Je cherche une mission<small>Je suis freelance IT, ou je veux le devenir</small></button>
+    </div></div>`;
+}
+
+function client(){
+  path = "client";
+  restart.style.visibility = "visible";
+  drawRoute(2, 1);
+  stage.innerHTML = `<div class="card">
+    <p class="legend">Arrivée</p>
+    <h2>Parlons de votre besoin.</h2>
+    <p>Contexte, stack, délais : 30 minutes pour voir si je peux intervenir moi-même ou vous mettre en relation avec le bon profil de mon réseau.</p>
+    <a class="cta" href="${esc(CONFIG.calendlyClient)}" target="_blank" rel="noopener">Réserver un échange</a>
+    <div class="nav"><button class="back" type="button" data-back="">← Retour</button></div></div>`;
+}
+
+function ask(){
+  const q = Q[step];
+  restart.style.visibility = "visible";
+  drawRoute(Q.length + 1, step);
+  stage.innerHTML = `<div class="card">
+    <p class="legend">Étape ${step+1} sur ${Q.length}</p>
+    <h2>${esc(q.t)}</h2>
+    <div class="opts" style="margin-top:22px">${q.o.map((o,i)=>`<button class="opt" type="button" data-a="${i}">${esc(o[0])}${o[1]?`<small>${esc(o[1])}</small>`:""}</button>`).join("")}</div>
+    <div class="nav"><button class="back" type="button" data-back="">← Retour</button></div></div>`;
+}
+
+function stop(key){
+  const s = STOPS[key];
+  drawRoute(0);
+  stage.innerHTML = `<div class="card">
+    <h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>
+    <div class="row"><a class="cta alt" href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener">Me suivre sur LinkedIn</a>
+    <button class="back" type="button" data-back="same">← Modifier ma réponse</button></div></div>`;
+}
+
+function done(){
+  drawRoute(Q.length + 1, Q.length);
+  const lines = Q.map(q => [q.k, ans[q.id]]);
+  const summary = lines.map(l => l[0] + " : " + l[1]).join(" | ");
+  const url = CONFIG.calendlyFreelance + (CONFIG.calendlyFreelance.includes("?") ? "&" : "?") + "a1=" + encodeURIComponent(summary);
+  stage.innerHTML = `<div class="card">
+    <p class="legend">Arrivée</p>
+    <h2>On peut avancer ensemble.</h2>
+    <p>Réserve un appel diagnostic de 30 minutes. On regarde ta situation en détail, on identifie ce qui bloque vraiment, et je te dis franchement si mon accompagnement est fait pour toi.</p>
+    <ul class="recap">${lines.map(l=>`<li><span>${esc(l[0])}</span>${esc(l[1])}</li>`).join("")}</ul>
+    <div class="row"><a class="cta" href="${esc(url)}" target="_blank" rel="noopener">Réserver mon appel diagnostic</a>
+    <button class="back" type="button" data-back="same">← Modifier mes réponses</button></div>
+    <p class="note">Tes réponses sont transmises avec ta réservation, pour qu’on gagne du temps pendant l’appel.</p></div>`;
+}
+
+stage.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  if(b.dataset.go === "client") return client();
+  if(b.dataset.go === "free"){ path = "free"; step = 0; return ask(); }
+  if(b.dataset.back !== undefined){
+    if(b.dataset.back === "same") return ask();
+    if(path === "client" || step === 0) return home();
+    step--; return ask();
+  }
+  if(b.dataset.a !== undefined){
+    const q = Q[step], o = q.o[+b.dataset.a];
+    ans[q.id] = o[0];
+    if(o[2]) return stop(o[2]);
+    if(step < Q.length - 1){ step++; return ask(); }
+    return done();
+  }
+});
+restart.addEventListener("click", home);
+home();
+}
+</script>
+</body>
+</html>
