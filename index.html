@@ -73,16 +73,26 @@ main{flex:1;position:relative;padding:40px 16px 64px;background:repeating-radial
 
 <style>
 footer{padding:18px 16px;text-align:center;font-size:14px;color:var(--soft);background:var(--sea)}
+footer button{background:none;border:0;padding:12px 4px;color:inherit;text-decoration:underline;font-size:14px}
+.legal dt{font-weight:800;margin-top:14px}.legal dd{margin:2px 0 0;color:var(--soft)}
 </style>
-<footer>Safwene Ben Aich · Freelance DevOps & Cloud · Paris</footer>
+<footer>Safwene Ben Aich · DevOps & Cloud · Paris · <button id="legal" type="button">Mentions légales</button></footer>
 
 <script>
 {
 /* ====== À PERSONNALISER ====== */
 const CONFIG = {
-  calendlyClient: "https://calendly.com/TON-LIEN/echange-besoin-devops",
-  calendlyFreelance: "https://calendly.com/TON-LIEN/appel-diagnostic",
-  linkedin: "https://www.linkedin.com/in/TON-PROFIL/"
+  calendlyClient: "https://calendly.com/safwenebenaich/premier-contact",
+  calendlyFreelance: "https://calendly.com/safwenebenaich/premier-contact",
+  linkedin: "https://www.linkedin.com/in/TON-PROFIL/",
+  legal: {
+    editeur: "Safwene Ben Aich, entrepreneur individuel",
+    adresse: "ADRESSE POSTALE",
+    email: "EMAIL DE CONTACT",
+    siret: "NUMÉRO SIRET",
+    hebergeur: "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+    hebergeurTel: "+1 877 448 4820 · support.github.com"
+  }
 };
 
 /* Questions du parcours "je cherche une mission".
@@ -91,8 +101,7 @@ const Q = [
   {id:"statut", k:"Situation", t:"Où en es-tu aujourd’hui ?", o:[
     ["Freelance, entre deux missions"],
     ["Freelance en mission, je prépare la suite"],
-    ["En CDI, je veux passer freelance"],
-    ["Sans emploi, indemnisé par France Travail","","chomage"]]},
+    ["En CDI, je veux passer freelance"]]},
   {id:"duree", k:"Recherche depuis", t:"Depuis combien de temps tu cherches une mission ?", o:[
     ["Je n’ai pas encore commencé"],["Moins d’1 mois"],["1 à 3 mois"],["3 à 6 mois"],["Plus de 6 mois"]]},
   {id:"metier", k:"Métier", t:"Ton métier ?", o:[
@@ -114,7 +123,6 @@ const Q = [
 ];
 
 const STOPS = {
-  chomage:{h:"Merci pour ta franchise.", p:"Mon accompagnement demande un investissement que je ne veux pas te faire porter dans ta situation actuelle. Je partage chaque semaine sur LinkedIn des conseils concrets pour trouver des missions : CV, prospection, entretiens, TJM. Commence par là."},
   seul:{h:"Alors fonce, tu as déjà l’essentiel.", p:"Si tu sens surtout qu’il te manque quelques conseils, mes posts LinkedIn sont faits pour ça : prospection, vitrine, entretiens, négociation du TJM. Et si dans quelques semaines ça ne décolle pas, refais ce parcours."},
   budget:{h:"Pas de souci, ce n’est peut-être pas le bon moment.", p:"En attendant, suis-moi sur LinkedIn : je partage gratuitement les méthodes que j’utilise avec les freelances que j’accompagne. Quand tu seras prêt, refais ce parcours."}
 };
@@ -196,6 +204,22 @@ function done(){
     <p class="note">Tes réponses sont transmises avec ta réservation, pour qu’on gagne du temps pendant l’appel.</p></div>`;
 }
 
+function legal(){
+  const L = CONFIG.legal;
+  path = "legal";
+  restart.style.visibility = "visible";
+  drawRoute(0);
+  stage.innerHTML = `<div class="card legal">
+    <h2>Mentions légales</h2>
+    <dl>
+      <dt>Éditeur et directeur de la publication</dt><dd>${esc(L.editeur)}<br>${esc(L.adresse)}<br>${esc(L.email)}<br>SIRET : ${esc(L.siret)}</dd>
+      <dt>Hébergeur</dt><dd>${esc(L.hebergeur)}<br>${esc(L.hebergeurTel)}</dd>
+      <dt>Données personnelles</dt><dd>Ce site ne dépose aucun cookie et n’enregistre aucune donnée. Les réponses au questionnaire ne sont transmises qu’au moment où tu réserves un créneau, via Calendly, qui traite la prise de rendez-vous. Pour toute demande concernant tes données : ${esc(L.email)}.</dd>
+    </dl>
+    <div class="nav"><button class="back" type="button" data-back="">← Retour à l’accueil</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
 stage.addEventListener("click", e => {
   const b = e.target.closest("button");
   if(!b) return;
@@ -203,7 +227,7 @@ stage.addEventListener("click", e => {
   if(b.dataset.go === "free"){ path = "free"; step = 0; return ask(); }
   if(b.dataset.back !== undefined){
     if(b.dataset.back === "same") return ask();
-    if(path === "client" || step === 0) return home();
+    if(path === "client" || path === "legal" || step === 0) return home();
     step--; return ask();
   }
   if(b.dataset.a !== undefined){
@@ -215,6 +239,7 @@ stage.addEventListener("click", e => {
   }
 });
 restart.addEventListener("click", home);
+$("#legal").addEventListener("click", legal);
 home();
 }
 </script>
