@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saf · Freelance IT</title>
 <meta name="claude:search" content="Page de qualification pour prospects : un parcours en questions-réponses qui oriente soit vers une prise de rendez-vous (recherche d'un DevOps), soit vers un mini-diagnostic pour freelances IT en recherche de mission. Style carte topographique, une question à la fois, avec un itinéraire qui avance à chaque réponse. Funnel de setting, quiz de qualification.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="89b9d805-86e0-4d00-a547-7dd7f85d7827"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -139,6 +140,8 @@ const STOPS = {
 };
 
 const $ = s => document.querySelector(s);
+/* Statistiques Umami : sans cookie, ignoré si le script ne charge pas */
+const track = (n, d) => { try { window.umami && window.umami.track(n, d); } catch(e){} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const stage = $("#stage"), route = $("#route"), restart = $("#restart");
 let path = null, step = 0, ans = {}, hist = [];
@@ -170,18 +173,20 @@ function home(){
 
 function client(){
   path = "client";
+  track("choix-client");
   restart.style.visibility = "visible";
   drawRoute(2, 1);
   stage.innerHTML = `<div class="card">
     <p class="legend">Arrivée</p>
     <h2>Parlons de votre besoin.</h2>
     <p>Contexte, stack, délais : 30 minutes pour voir si je peux intervenir moi-même ou vous mettre en relation avec le bon profil de mon réseau.</p>
-    <a class="cta" href="${esc(CONFIG.calendlyClient + (CONFIG.calendlyClient.includes("?") ? "&" : "?") + "a1=" + encodeURIComponent("Parcours : client, recherche d'un DevOps"))}" target="_blank" rel="noopener">Réserver un échange</a>
+    <a class="cta" href="${esc(CONFIG.calendlyClient + (CONFIG.calendlyClient.includes("?") ? "&" : "?") + "a1=" + encodeURIComponent("Parcours : client, recherche d'un DevOps"))}" target="_blank" rel="noopener" data-umami-event="calendly-client">Réserver un échange</a>
     <div class="nav"><button class="back" type="button" data-back="">← Retour</button></div></div>`;
 }
 
 function ask(){
   const q = Q[step], vis = shown(), pos = vis.indexOf(q);
+  track("etape-" + q.id);
   const total = ans.statut ? vis.length : 7; /* avant la 1re réponse, on ne connaît pas encore la branche */
   restart.style.visibility = "visible";
   drawRoute(total + 1, pos);
@@ -194,14 +199,16 @@ function ask(){
 
 function stop(key){
   const s = STOPS[key];
+  track("sortie-" + key);
   drawRoute(0);
   stage.innerHTML = `<div class="card">
     <h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>
-    <div class="row"><a class="cta alt" href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener">Me suivre sur LinkedIn</a>
+    <div class="row"><a class="cta alt" href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener" data-umami-event="linkedin">Me suivre sur LinkedIn</a>
     <button class="back" type="button" data-back="same">← Modifier ma réponse</button></div></div>`;
 }
 
 function done(){
+  track("arrivee-diagnostic");
   const vis = shown();
   drawRoute(vis.length + 1, vis.length);
   const lines = vis.map(q => [q.k, ans[q.id]]);
@@ -212,13 +219,14 @@ function done(){
     <h2>On peut avancer ensemble.</h2>
     <p>Réserve un appel diagnostic de 30 minutes. On regarde ta situation en détail, on identifie ce qui bloque vraiment, et je te dis franchement si mon accompagnement est fait pour toi.</p>
     <ul class="recap">${lines.map(l=>`<li><span>${esc(l[0])}</span>${esc(l[1])}</li>`).join("")}</ul>
-    <div class="row"><a class="cta" href="${esc(url)}" target="_blank" rel="noopener">Réserver mon appel diagnostic</a>
+    <div class="row"><a class="cta" href="${esc(url)}" target="_blank" rel="noopener" data-umami-event="calendly-diagnostic">Réserver mon appel diagnostic</a>
     <button class="back" type="button" data-back="same">← Modifier mes réponses</button></div>
     <p class="note">Tes réponses sont transmises avec ta réservation, pour qu’on gagne du temps pendant l’appel.</p></div>`;
 }
 
 function legal(){
   const L = CONFIG.legal;
+  track("mentions-legales");
   path = "legal";
   restart.style.visibility = "visible";
   drawRoute(0);
@@ -227,7 +235,7 @@ function legal(){
     <dl>
       <dt>Éditeur et directeur de la publication</dt><dd>${esc(L.editeur)}<br>${esc(L.email)}</dd>
       <dt>Hébergeur</dt><dd>${esc(L.hebergeur)}<br>${esc(L.hebergeurTel)}</dd>
-      <dt>Données personnelles</dt><dd>Ce site ne dépose aucun cookie et n’enregistre aucune donnée. Les réponses au questionnaire ne sont transmises qu’au moment où tu réserves un créneau, via Calendly, qui traite la prise de rendez-vous. Pour toute demande concernant tes données : ${esc(L.email)}.</dd>
+      <dt>Données personnelles</dt><dd>Ce site ne dépose aucun cookie. Il mesure sa fréquentation de façon anonyme avec Umami (pages vues, étapes du questionnaire, clics), sans donnée permettant de t’identifier. Les réponses au questionnaire ne sont transmises qu’au moment où tu réserves un créneau, via Calendly, qui traite la prise de rendez-vous. Pour toute demande concernant tes données : ${esc(L.email)}.</dd>
     </dl>
     <div class="nav"><button class="back" type="button" data-back="">← Retour à l’accueil</button></div></div>`;
   window.scrollTo(0,0);
@@ -237,7 +245,7 @@ stage.addEventListener("click", e => {
   const b = e.target.closest("button");
   if(!b) return;
   if(b.dataset.go === "client") return client();
-  if(b.dataset.go === "free"){ path = "free"; step = 0; hist = []; return ask(); }
+  if(b.dataset.go === "free"){ track("choix-mission"); path = "free"; step = 0; hist = []; return ask(); }
   if(b.dataset.back !== undefined){
     if(b.dataset.back === "same") return ask();
     if(path === "client" || path === "legal" || !hist.length) return home();
@@ -246,6 +254,7 @@ stage.addEventListener("click", e => {
   if(b.dataset.a !== undefined){
     const q = Q[step], o = q.o[+b.dataset.a];
     ans[q.id] = o[0];
+    track("reponse-" + q.id, { reponse: o[0] });
     if(o[2]) return stop(o[2]);
     let n = step + 1;
     while(n < Q.length && Q[n].when && !Q[n].when(ans)) n++;
