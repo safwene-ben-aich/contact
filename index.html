@@ -114,7 +114,7 @@ const Q = [
   {id:"metier", k:"Métier", t:"Ton métier ?", o:[
     ["DevOps / Cloud / SRE"],["Développeur"],["Data / IA"],["Autre métier IT"]]},
   {id:"xp", k:"Expérience", t:"Combien d’années d’expérience ?", o:[
-    ["Moins de 2 ans","","junior"],["2 à 5 ans"],["5 à 10 ans"],["Plus de 10 ans"]]},
+    ["Moins de 2 ans","",a=>a.statut===OFF ? "junior" : null],["2 à 5 ans"],["5 à 10 ans"],["Plus de 10 ans"]]},
   {id:"bloc", k:"Blocage principal", t:"Ce qui coince le plus, selon toi ?", o:[
     ["On ne me contacte pas","Peu de sollicitations, peu d’offres qui me correspondent"],
     ["J’ai des entretiens, mais ça ne signe pas","Je passe des entretiens sans décrocher la mission"],
@@ -256,7 +256,8 @@ stage.addEventListener("click", e => {
     const q = Q[step], o = q.o[+b.dataset.a];
     ans[q.id] = o[0];
     track("reponse-" + q.id, { reponse: o[0] });
-    if(o[2]) return stop(o[2]);
+    const exit = typeof o[2] === "function" ? o[2](ans) : o[2]; /* sortie possible selon le statut */
+    if(exit) return stop(exit);
     let n = step + 1;
     while(n < Q.length && Q[n].when && !Q[n].when(ans)) n++;
     if(n < Q.length){ hist.push(step); step = n; return ask(); }
