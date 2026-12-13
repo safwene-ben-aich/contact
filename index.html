@@ -114,7 +114,7 @@ const Q = [
   {id:"metier", k:"Métier", t:"Ton métier ?", o:[
     ["DevOps / Cloud / SRE"],["Développeur"],["Data / IA"],["Autre métier IT"]]},
   {id:"xp", k:"Expérience", t:"Combien d’années d’expérience ?", o:[
-    ["Moins de 2 ans"],["2 à 5 ans"],["5 à 10 ans"],["Plus de 10 ans"]]},
+    ["Moins de 2 ans","","junior"],["2 à 5 ans"],["5 à 10 ans"],["Plus de 10 ans"]]},
   {id:"bloc", k:"Blocage principal", t:"Ce qui coince le plus, selon toi ?", o:[
     ["On ne me contacte pas","Peu de sollicitations, peu d’offres qui me correspondent"],
     ["J’ai des entretiens, mais ça ne signe pas","Je passe des entretiens sans décrocher la mission"],
@@ -132,6 +132,7 @@ const Q = [
 const shown = () => Q.filter(q => !q.when || q.when(ans));
 
 const STOPS = {
+  junior:{h:"Merci pour ta franchise.", p:"Mon accompagnement est conçu pour des profils qui ont déjà quelques années d’expérience, parce que c’est ce que les clients recherchent en freelance. Pour l’instant, le plus rentable pour toi est de consolider ton expérience technique. Je partage sur LinkedIn comment préparer ce passage, suis-moi et refais ce parcours dans quelque temps."},
   longue:{h:"Merci pour ta franchise.", p:"Mon accompagnement est pensé pour ceux qui démarrent leur recherche et veulent l’accélérer. Après plusieurs mois, le plus utile est souvent de reprendre les bases : positionnement, CV, profil LinkedIn. Je partage tout ça gratuitement sur LinkedIn, commence par là."},
   plustard:{h:"Reviens me voir quand ta date de départ est fixée.", p:"Mon accompagnement démarre au moment où tu peux prendre une mission, pour ne pas perdre de temps ni d’argent. D’ici là, prépare le terrain : je partage sur LinkedIn ce qu’il faut faire avant de quitter un CDI (statut, TJM, premiers contacts). Quand ta démission est posée, refais ce parcours."},
   reflexion:{h:"C’est une bonne étape pour réfléchir.", p:"Mon accompagnement est fait pour ceux qui ont pris leur décision et veulent décrocher leur première mission vite. En attendant, je partage sur LinkedIn ce qu’il faut savoir avant de quitter un CDI : statut, TJM, comment trouver ses premières missions. Quand ce sera décidé, refais ce parcours."},
